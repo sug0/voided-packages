@@ -1,0 +1,14 @@
+# Template file for 'flex-launcher'
+pkgname=flex-launcher
+version=2.2
+revision=1
+build_style=cmake
+cmake_builddir=build
+hostmakedepends="pkg-config"
+makedepends="inih-devel SDL2-devel SDL2_image-devel SDL2_ttf-devel"
+short_desc="Customizable HTPC application launcher"
+maintainer="Tiago Carvalho <me@tcarvalho.dev>"
+license="Unlicense"
+homepage="https://github.com/complexlogic/flex-launcher"
+distfiles="https://github.com/complexlogic/flex-launcher/archive/v${version}.tar.gz"
+checksum=1cc9c53ad92e802920534cc134dce3008ae19a719295905367a9efa9e94789bc
