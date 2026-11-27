@@ -1,0 +1,23 @@
+To route only RemoteDesktop requests to hypr-kdeconnect-fix on Void Linux, add
+the following to ~/.config/xdg-desktop-portal/portals.conf (or
+<compositor>-portals.conf, e.g. labwc-portals.conf):
+
+[preferred]
+default=wlr
+org.freedesktop.impl.portal.RemoteDesktop=hypr-kdeconnect
+
+Ensure your compositor exports its session environment to D-Bus (for example in
+~/.config/labwc/autostart):
+
+    dbus-update-activation-environment --all
+
+After installing or updating this package, restart the portal and kdeconnectd:
+
+    pkill -x hypr-kdeconnect-portal
+    pkill -f xdg-desktop-portal
+    /usr/libexec/xdg-desktop-portal -r &
+    pkill -x kdeconnectd
+    kdeconnectd &
+
+Security note: this bridge does not display a graphical permission dialog. Avoid
+installing it system-wide on untrusted multi-user machines.

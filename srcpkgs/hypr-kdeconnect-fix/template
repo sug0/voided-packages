@@ -1,0 +1,27 @@
+# Template file for 'hypr-kdeconnect-fix'
+pkgname=hypr-kdeconnect-fix
+version=20261127
+revision=1
+_commit=44b3076dd21c7b8c815b9a299e29cfc36fa6ce23
+build_style=cmake
+configure_args="-DHKCF_USE_BUNDLED_LIBEI=OFF"
+if [ "$XBPS_CHECK_PKGS" ]; then
+	configure_args+=" -DBUILD_TESTING=ON"
+else
+	configure_args+=" -DBUILD_TESTING=OFF"
+fi
+hostmakedepends="pkg-config qt6-base wayland-devel"
+makedepends="libei-devel libxkbcommon-devel qt6-base-devel wayland-devel"
+depends="xdg-desktop-portal"
+checkdepends="dbus"
+short_desc="RemoteDesktop portal backend for Wayland virtual-input compositors"
+maintainer="Tiago Carvalho <me@tcarvalho.dev>"
+license="BSD-3-Clause"
+homepage="https://github.com/gfhdhytghd/hypr-kdeconnect-fix"
+distfiles="https://github.com/gfhdhytghd/hypr-kdeconnect-fix/archive/${_commit}.tar.gz>${pkgname}-${version}.tar.gz"
+checksum=1de714f2dfb11ba697a9dde1ade24f4178624c77a6b7546aa1a94e78d5b0d439
+
+post_install() {
+	vlicense LICENSE
+	vdoc "${FILESDIR}/README.voidlinux"
+}
