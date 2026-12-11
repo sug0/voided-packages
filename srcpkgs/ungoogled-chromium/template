@@ -1,12 +1,12 @@
 # Template file for 'ungoogled-chromium'
 pkgname=ungoogled-chromium
 # See https://chromiumdash.appspot.com/releases?platform=Linux for the latest version
-version=157.0.8103.78
+version=159.0.8154.58
 revision=1
 archs="i686* x86_64* aarch64* armv7l*"
 _llvmver=23
 # grep 'CRUBIT_REVISION =' masterdir-*/builddir/chromium-*/tools/rust/update_rust.py
-_crubit_rev=20dc640430bd60ff2f7f8dbf69c311c5f807adde
+_crubit_rev=6cdbd6b427cbaf539e32c84d8df42a4830981304
 hostmakedepends="
  $(vopt_if clang "clang${_llvmver} lld${_llvmver} llvm${_llvmver} clang${_llvmver}-headers compiler-rt${_llvmver} clang-tools-extra${_llvmver}")
  bison git gperf hwids ninja nodejs perl pkg-config python3
@@ -14,7 +14,7 @@ hostmakedepends="
  go gn $(vopt_if qt6 qt6-base) openssl-devel"
 makedepends="
  alsa-lib-devel libdav1d-devel brotli-devel cups-devel elfutils-devel
- fontconfig-devel freetype-devel gtk4-devel libXScrnSaver-devel
+ fontconfig-devel freetype-devel gtk+3-devel libXScrnSaver-devel
  libXcomposite-devel libXcursor-devel libXdamage-devel libXi-devel libXrandr-devel
  libavif-devel libcap-devel libcurl-devel libdrm-devel
  libexif-devel libflac-devel libgcrypt-devel libjpeg-turbo-devel libmtp-devel
@@ -39,9 +39,9 @@ _commit_id="" #cachegen
 distfiles="https://github.com/chromium-linux-tarballs/chromium-tarballs/releases/download/${version}/chromium-${version}-linux.tar.xz
  ${homepage}/archive/$( [[ -n "${_commit_id:-}" ]] && echo "${_commit_id}.tar.gz" || echo "refs/tags/${version}-${revision}.tar.gz" )
  https://github.com/google/crubit/archive/${_crubit_rev}.tar.gz>crubit-${_crubit_rev}.tar.gz"
-checksum="435562dbe041c96e7df02791798b2aa0489ed793627e2a9791045c5e5b9f9408
- 4028ace0113428dd9ffb0d27f27a54af1b3c1cec9431862ea130ec7f5a74cf9f
- bb8ae2268825a73c0a79e65e9fda3329f38371ee36a7c1d63d92c194cc505ecf"
+checksum="14785ef091598166f20dcd3b787f0e945929db56150010febecc5c7fdf5349c6
+ 918d810f17b54c157847fe824c7601cea6595808dd0a59cc57213aeddb5f603b
+ 2376952d2f79295aafcaddb192372212e8a589419db6ee490e558631e5ce896e"
 skip_extraction="crubit-${_crubit_rev}.tar.gz"
 
 lib32disabled=yes
@@ -303,6 +303,9 @@ do_configure() {
 		'rust_bindgen_root="/usr"'
 		'rust_crubit_root="//third_party/rust-toolchain"'
 
+		# XXX: for rust-1.99.0
+		'added_rust_stdlib_libs=["addr2line", "gimli", "miniz_oxide", "adler2"]'
+
 		'node_version_check=false'
 
 		# is_debug makes the build a debug build, changes some things.
@@ -319,7 +322,7 @@ do_configure() {
 		'use_system_harfbuzz=false'
 		'use_system_libffi=true'
 
-		'gtk_version=4'
+		'gtk_version=3'
 
 		'use_qt5=false'
 		"use_qt6=$(vopt_if qt6 true false)"
