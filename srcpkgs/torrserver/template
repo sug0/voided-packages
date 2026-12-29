@@ -1,0 +1,34 @@
+# Template file for 'torrserver'
+pkgname=torrserver
+version=153
+revision=1
+build_style=go
+build_wrksrc=server
+wrksrc="TorrServer-MatriX.${version}"
+hostmakedepends="yarn nodejs"
+go_import_path=server
+go_package="server/cmd"
+go_build_tags=nosqlite
+go_ldflags="-checklinkname=0"
+make_check=no
+short_desc="Torrent stream server with web UI"
+maintainer="Tiago Carvalho <me@tcarvalho.dev>"
+license="GPL-3.0-only"
+homepage="https://github.com/YouROK/TorrServer"
+changelog="https://github.com/YouROK/TorrServer/releases"
+distfiles="https://github.com/YouROK/TorrServer/archive/refs/tags/MatriX.${version}.tar.gz>torrserver-${version}.tar.gz"
+checksum="5e13af8951dbf4d4a41cd23df2cf19407b0b6ff3a08dd4b17f97f48408cd1af0"
+system_accounts="_torrserver"
+make_dirs="/var/lib/torrserver 0750 _torrserver _torrserver"
+
+pre_build() {
+    export NODE_OPTIONS=--openssl-legacy-provider
+	(cd "$wrksrc" && go run gen_web.go)
+}
+
+do_install() {
+	# go install of server/cmd produces a binary named cmd
+	vbin "${GOPATH}/bin/cmd" torrserver
+	vsv torrserver
+	vlicense "${wrksrc}/LICENSE"
+}

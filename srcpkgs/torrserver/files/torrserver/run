@@ -1,0 +1,4 @@
+#!/bin/sh
+[ -r conf ] && . ./conf
+exec chpst -u _torrserver:_torrserver torrserver \
+	--path /var/lib/torrserver ${OPTS}
