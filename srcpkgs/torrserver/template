@@ -1,7 +1,7 @@
 # Template file for 'torrserver'
 pkgname=torrserver
 version=153
-revision=1
+revision=2
 build_style=go
 build_wrksrc=server
 wrksrc="TorrServer-MatriX.${version}"
@@ -19,10 +19,13 @@ changelog="https://github.com/YouROK/TorrServer/releases"
 distfiles="https://github.com/YouROK/TorrServer/archive/refs/tags/MatriX.${version}.tar.gz>torrserver-${version}.tar.gz"
 checksum="5e13af8951dbf4d4a41cd23df2cf19407b0b6ff3a08dd4b17f97f48408cd1af0"
 system_accounts="_torrserver"
-make_dirs="/var/lib/torrserver 0750 _torrserver _torrserver"
+_torrserver_homedir="/var/lib/torrserver"
+make_dirs="
+ /var/lib/torrserver 0750 _torrserver _torrserver
+ /var/cache/torrserver 0750 _torrserver _torrserver"
 
 pre_build() {
-    export NODE_OPTIONS=--openssl-legacy-provider
+	export NODE_OPTIONS=--openssl-legacy-provider
 	(cd "$wrksrc" && go run gen_web.go)
 }
 

@@ -1,4 +1,7 @@
 #!/bin/sh
+exec 2>&1
 [ -r conf ] && . ./conf
+export HOME=/var/lib/torrserver
+export XDG_CACHE_HOME=/var/cache/torrserver
 exec chpst -u _torrserver:_torrserver torrserver \
 	--path /var/lib/torrserver ${OPTS}
