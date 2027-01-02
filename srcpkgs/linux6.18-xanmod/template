@@ -1,16 +1,16 @@
 # Template file for 'linux6.18-xanmod'
 pkgname=linux6.18-xanmod
-version=6.18.68
+version=6.18.71
 revision=1
 _xanmod=1
-_commit=599f0b059dab281a35a14490217f8388c2158530
+_commit=79db18251af9f8a4fb6ae99b31d50b25ad455b9e
 wrksrc="linux-${version}-xanmod${_xanmod}-${_commit}"
 short_desc="Linux kernel and modules with Xanmod patches (${version%.*} series)"
 maintainer="Tiago Carvalho <me@tcarvalho.dev>"
 license="GPL-2.0-only"
 homepage="http://www.xanmod.org"
 distfiles="https://gitlab.com/xanmod/linux/-/archive/${version}-xanmod${_xanmod}/${version}-xanmod${_xanmod}.tar.gz"
-checksum=138c5568e3f8d4df00dd3f0c06bacb5043d4758fa46f14227388fb6bd424c838
+checksum=d817948f621d54ca5fea474172736ac8fa0adb3bfe8ad99be45de672302ec92e
 
 python_version=3
 
