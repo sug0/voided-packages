@@ -1,0 +1,24 @@
+# Template file for 'kodi-addon-jacktorr'
+pkgname=kodi-addon-jacktorr
+version=1.4.0
+revision=1
+_commit=582620205951d11ca2a11c0778e9f1f617fc79d0
+depends="kodi python3-requests kodi-addon-script-module-routing"
+short_desc="TorrServer torrent streaming client addon for Kodi"
+maintainer="Tiago Carvalho <me@tcarvalho.dev>"
+license="MIT"
+homepage="https://github.com/Sam-Max/plugin.video.jacktorr"
+changelog="https://raw.githubusercontent.com/Sam-Max/plugin.video.jacktorr/main/CHANGELOG.md"
+distfiles="https://github.com/Sam-Max/plugin.video.jacktorr/archive/${_commit}.tar.gz>v${version}.tar.gz"
+checksum=8feab39dbd20e757fc680943bd26bceaf54d9e878f36bee6060b8a689a9c8bfe
+
+do_install() {
+	vmkdir usr/share/kodi/addons/plugin.video.jacktorr
+	vcopy addon.xml usr/share/kodi/addons/plugin.video.jacktorr
+	vcopy icon.png usr/share/kodi/addons/plugin.video.jacktorr
+	vcopy navigation.py usr/share/kodi/addons/plugin.video.jacktorr
+	vcopy service.py usr/share/kodi/addons/plugin.video.jacktorr
+	vcopy lib usr/share/kodi/addons/plugin.video.jacktorr
+	vcopy resources usr/share/kodi/addons/plugin.video.jacktorr
+	vlicense LICENSE
+}
