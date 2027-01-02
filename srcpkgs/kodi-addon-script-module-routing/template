@@ -1,0 +1,18 @@
+# Template file for 'kodi-addon-script-module-routing'
+pkgname=kodi-addon-script-module-routing
+version=0.2.3
+revision=1
+depends="kodi"
+short_desc="Kodi plugin routing module (script.module.routing)"
+maintainer="Tiago Carvalho <me@tcarvalho.dev>"
+license="GPL-3.0-only"
+homepage="https://github.com/tamland/kodi-plugin-routing"
+distfiles="https://github.com/tamland/kodi-plugin-routing/archive/v${version}.tar.gz"
+checksum=f08052363444b0dd3d118366d744e6670eecd6e9c8dea2573a40aba4f895b823
+
+do_install() {
+	vmkdir usr/share/kodi/addons/script.module.routing
+	vcopy addon.xml usr/share/kodi/addons/script.module.routing
+	vcopy lib usr/share/kodi/addons/script.module.routing
+	vlicense LICENSE.txt
+}
